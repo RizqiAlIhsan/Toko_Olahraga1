@@ -4,10 +4,10 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\BarangController;
-use App\Http\Controllers\JenisController;
-use App\Http\Controllers\JenisCrudController;
 use App\Http\Controllers\PelangganController;
 use App\Http\Controllers\PenjualanController;
+use App\Http\Controllers\PromoCodeController;
+use App\Http\Controllers\MediaController;
 
 Route::get('/', function () {
     return view('home.user.dashboard');
@@ -21,20 +21,19 @@ Route::get('/login', [AuthController::class, 'showLogin'])->name('login');
 Route::post('/login', [AuthController::class, 'login']);
 Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
 
+// Barang
+Route::delete('/barangs/bulk-destroy', [BarangController::class, 'bulkDestroy'])->name('barangs.bulk-destroy');
 Route::resource('barangs', BarangController::class);
 
-// Jenis - kategori utama produk
-Route::get('/jenis', [JenisController::class, 'index'])->name('jenis.index');
-Route::get('/jenis/{slug}', [JenisController::class, 'show'])->name('jenis.show');
-
-// Admin CRUD Jenis (hindari konflik nama dengan halaman publik Jenis)
-// Gunakan parameter 'jenis' agar binding konsisten (bukan default 'kelola_jeni')
-Route::resource('kelola-jenis', JenisCrudController::class)
-    ->names('jenisCrud')
-    ->parameters(['kelola-jenis' => 'jenis']);
+Route::get('media/{path}', [MediaController::class, 'show'])
+    ->where('path', '.*')
+    ->name('media.show');
 
 // Halaman Pelanggan - Profil dan Produk Favorit
 Route::get('/pelanggan', [PelangganController::class, 'index'])->name('pelanggan.index');
+Route::post('/pelanggan', [PelangganController::class, 'store'])->name('pelanggan.store');
+Route::put('/pelanggan/{pelanggan}', [PelangganController::class, 'update'])->name('pelanggan.update');
+Route::delete('/pelanggan/{pelanggan}', [PelangganController::class, 'destroy'])->name('pelanggan.destroy');
 Route::post('/pelanggan/favorit/{barangId}', [PelangganController::class, 'tambahFavorit'])->name('pelanggan.tambahFavorit');
 Route::delete('/pelanggan/favorit/{barangId}', [PelangganController::class, 'hapusFavorit'])->name('pelanggan.hapusFavorit');
 
@@ -47,3 +46,8 @@ Route::delete('/penjualan/cart/{id}', [PenjualanController::class, 'removeFromCa
 Route::post('/penjualan/cart/clear', [PenjualanController::class, 'clearCart'])->name('penjualan.clearCart');
 Route::post('/penjualan/checkout', [PenjualanController::class, 'checkout'])->name('penjualan.checkout');
 Route::get('/penjualan/struk/{id}', [PenjualanController::class, 'struk'])->name('penjualan.struk');
+
+// Kode Promo
+Route::get('/promo/create', [PromoCodeController::class, 'create'])->name('promo.create');
+Route::post('/promo', [PromoCodeController::class, 'store'])->name('promo.store');
+Route::delete('/promo/{promo}', [PromoCodeController::class, 'destroy'])->name('promo.destroy');

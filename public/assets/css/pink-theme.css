@@ -1,0 +1,521 @@
+/* Pink Theme Custom Styles */
+
+:root {
+  --pink-primary: #e91e63;
+  --pink-secondary: #f06292;
+  --pink-light: #fce4ec;
+  --pink-dark: #c2185b;
+  --pink-accent: #ff4081;
+  --pink-gradient: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+  --pink-gradient-light: linear-gradient(135deg, #ffeef7 0%, #fff0f5 100%);
+  --pink-gradient-dark: linear-gradient(135deg, #e91e63 0%, #c2185b 100%);
+}
+
+/* Sidebar Pink Theme */
+.sidebar-dark-primary .brand-link,
+.sidebar-dark-primary .nav-sidebar > .nav-item > .nav-link.active {
+  background-color: var(--pink-primary) !important;
+}
+
+.sidebar-dark-primary .nav-sidebar .nav-link:hover,
+.sidebar-dark-primary .nav-sidebar .nav-link.active {
+  background-color: rgba(233, 30, 99, 0.1) !important;
+  color: var(--pink-primary) !important;
+}
+
+.sidebar-dark-primary .nav-sidebar .nav-link {
+  color: #c2c7d0;
+}
+
+.sidebar-dark-primary .nav-sidebar .nav-link:hover {
+  color: var(--pink-primary) !important;
+}
+
+/* Navbar */
+.main-header {
+  background: white !important;
+  border-bottom: 2px solid var(--pink-light) !important;
+}
+
+.main-header .navbar-nav .nav-link {
+  color: var(--pink-primary) !important;
+}
+
+/* Buttons */
+.btn-primary {
+  background-color: var(--pink-primary) !important;
+  border-color: var(--pink-primary) !important;
+}
+
+.btn-primary:hover {
+  background-color: var(--pink-dark) !important;
+  border-color: var(--pink-dark) !important;
+}
+
+.btn-outline-primary {
+  color: var(--pink-primary) !important;
+  border-color: var(--pink-primary) !important;
+}
+
+.btn-outline-primary:hover {
+  background-color: var(--pink-primary) !important;
+  border-color: var(--pink-primary) !important;
+  color: white !important;
+}
+
+/* Cards */
+.card-primary {
+  border-top-color: var(--pink-primary) !important;
+}
+
+.card-primary.card-outline {
+  border-top-color: var(--pink-primary) !important;
+}
+
+.card-header-simple {
+  background: var(--pink-light) !important;
+  border-bottom: 2px solid var(--pink-secondary) !important;
+}
+
+/* Badges */
+.badge-primary {
+  background-color: var(--pink-primary) !important;
+}
+
+.badge-info {
+  background-color: var(--pink-secondary) !important;
+}
+
+/* Links */
+a {
+  color: var(--pink-primary);
+}
+
+a:hover {
+  color: var(--pink-dark);
+}
+
+/* Backgrounds */
+.bg-primary {
+  background-color: var(--pink-primary) !important;
+}
+
+.bg-info {
+  background-color: var(--pink-secondary) !important;
+}
+
+/* Text Colors */
+.text-primary {
+  color: var(--pink-primary) !important;
+}
+
+.text-info {
+  color: var(--pink-secondary) !important;
+}
+
+/* Progress Bars */
+.progress-bar {
+  background-color: var(--pink-primary) !important;
+}
+
+.progress-bar.bg-primary {
+  background-color: var(--pink-primary) !important;
+}
+
+.progress-bar.bg-info {
+  background-color: var(--pink-secondary) !important;
+}
+
+.progress-bar.bg-success {
+  background-color: #4caf50 !important;
+}
+
+/* Forms */
+.form-control:focus {
+  border-color: var(--pink-primary) !important;
+  box-shadow: 0 0 0 0.2rem rgba(233, 30, 99, 0.25) !important;
+}
+
+.custom-control-input:checked ~ .custom-control-label::before {
+  background-color: var(--pink-primary) !important;
+  border-color: var(--pink-primary) !important;
+}
+
+/* Tables */
+.table-primary {
+  background-color: var(--pink-light) !important;
+}
+
+.table-primary th {
+  background-color: var(--pink-primary) !important;
+  color: white !important;
+}
+
+/* Pagination */
+.page-item.active .page-link {
+  background-color: var(--pink-primary) !important;
+  border-color: var(--pink-primary) !important;
+}
+
+.page-link {
+  color: var(--pink-primary) !important;
+}
+
+.page-link:hover {
+  color: var(--pink-dark) !important;
+}
+
+/* Breadcrumbs */
+.breadcrumb-item.active {
+  color: var(--pink-primary) !important;
+}
+
+/* Alert */
+.alert-primary {
+  background-color: var(--pink-light) !important;
+  border-color: var(--pink-primary) !important;
+  color: var(--pink-dark) !important;
+}
+
+/* Footer */
+.main-footer {
+  background: white !important;
+  border-top: 2px solid var(--pink-light) !important;
+  color: var(--pink-primary) !important;
+}
+
+.main-footer a {
+  color: var(--pink-primary) !important;
+}
+
+.main-footer a:hover {
+  color: var(--pink-dark) !important;
+}
+
+/* Chart Colors */
+.chart-primary {
+  background-color: var(--pink-primary) !important;
+}
+
+/* Gradient Backgrounds */
+.pink-gradient {
+  background: var(--pink-gradient) !important;
+}
+
+.pink-gradient-light {
+  background: var(--pink-gradient-light) !important;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--pink-light);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--pink-primary);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--pink-dark);
+}
+
+/* SweetAlert2 Pink Theme */
+.swal2-confirm {
+  background-color: var(--pink-primary) !important;
+}
+
+.swal2-confirm:hover {
+  background-color: var(--pink-dark) !important;
+}
+
+.swal2-popup {
+  border-radius: 15px !important;
+}
+
+/* Animation */
+@keyframes pulse-pink {
+  0% {
+    box-shadow: 0 0 0 0 rgba(233, 30, 99, 0.7);
+  }
+  70% {
+    box-shadow: 0 0 0 10px rgba(233, 30, 99, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(233, 30, 99, 0);
+  }
+}
+
+.pulse-pink {
+  animation: pulse-pink 2s infinite;
+}
+
+/* Stat Cards Pink Theme */
+.stat-card {
+  border-left: 4px solid var(--pink-primary);
+}
+
+.stat-card:hover {
+  border-left-color: var(--pink-dark);
+}
+
+/* Product Items */
+.product-item:hover {
+  border-color: var(--pink-primary) !important;
+}
+
+/* Transaction Items */
+.transaction-item:hover {
+  background: var(--pink-light) !important;
+}
+
+/* Quick Stats */
+.quick-stat-icon.bg-primary {
+  background: var(--pink-gradient) !important;
+}
+
+.quick-stat-icon.bg-success {
+  background: linear-gradient(135deg, #4caf50 0%, #388e3c 100%) !important;
+}
+
+/* Input Focus */
+input[type="text"]:focus,
+input[type="email"]:focus,
+input[type="password"]:focus,
+input[type="number"]:focus,
+textarea:focus,
+select:focus {
+  border-color: var(--pink-primary) !important;
+  box-shadow: 0 0 0 0.2rem rgba(233, 30, 99, 0.25) !important;
+}
+
+/* Nav Links Active */
+.nav-link.active {
+  background-color: var(--pink-light) !important;
+  color: var(--pink-primary) !important;
+}
+
+/* Sidebar Brand */
+.brand-link {
+  background-color: var(--pink-primary) !important;
+}
+
+.brand-text {
+  color: white !important;
+  font-weight: 600;
+}
+
+/* Small Boxes */
+.small-box {
+  border-radius: 10px;
+}
+
+.small-box.bg-gradient-primary {
+  background: var(--pink-gradient) !important;
+}
+
+.small-box.bg-gradient-success {
+  background: linear-gradient(135deg, #4caf50 0%, #388e3c 100%) !important;
+}
+
+.small-box.bg-gradient-warning {
+  background: linear-gradient(135deg, #ff9800 0%, #f57c00 100%) !important;
+}
+
+/* Custom Pink Backgrounds */
+.bg-pink {
+  background-color: var(--pink-primary) !important;
+}
+
+.bg-pink-light {
+  background-color: var(--pink-light) !important;
+}
+
+.bg-pink-dark {
+  background-color: var(--pink-dark) !important;
+}
+
+/* Nav Link Hover */
+.main-header .nav-link:hover {
+  color: var(--pink-dark) !important;
+}
+
+/* Sidebar Active Link */
+.sidebar-dark-primary .nav-sidebar .nav-link.active {
+  background-color: rgba(255, 255, 255, 0.1) !important;
+  color: white !important;
+}
+
+.sidebar-dark-primary .nav-sidebar .nav-treeview .nav-link.active {
+  background-color: rgba(255, 255, 255, 0.1) !important;
+  color: white !important;
+}
+
+/* Content Wrapper */
+.content-wrapper {
+  background-color: #fafafa;
+}
+
+/* Card Borders */
+.card {
+  border-radius: 10px;
+}
+
+.card-primary.card-outline {
+  border-top: 3px solid var(--pink-primary) !important;
+}
+
+.card-success.card-outline {
+  border-top: 3px solid #4caf50 !important;
+}
+
+.card-warning.card-outline {
+  border-top: 3px solid #ff9800 !important;
+}
+
+.card-info.card-outline {
+  border-top: 3px solid var(--pink-secondary) !important;
+}
+
+/* Table Striped */
+.table-striped tbody tr:nth-of-type(odd) {
+  background-color: var(--pink-light);
+}
+
+/* Dropdown */
+.dropdown-menu {
+  border-color: var(--pink-light);
+}
+
+.dropdown-item:hover,
+.dropdown-item:focus {
+  background-color: var(--pink-light);
+  color: var(--pink-primary);
+}
+
+/* List Group */
+.list-group-item.active {
+  background-color: var(--pink-primary) !important;
+  border-color: var(--pink-primary) !important;
+}
+
+/* Modal */
+.modal-header {
+  background-color: var(--pink-light);
+  border-bottom: 2px solid var(--pink-secondary);
+}
+
+.modal-footer {
+  border-top: 2px solid var(--pink-light);
+}
+
+/* Input Group */
+.input-group-text {
+  background-color: var(--pink-light);
+  border-color: var(--pink-light);
+  color: var(--pink-primary);
+}
+
+/* Nav Tabs */
+.nav-tabs .nav-link.active {
+  background-color: var(--pink-primary) !important;
+  color: white !important;
+  border-color: var(--pink-primary) !important;
+}
+
+.nav-tabs .nav-link:hover {
+  border-color: var(--pink-light);
+  color: var(--pink-primary);
+}
+
+/* Custom Checkbox */
+.custom-checkbox .custom-control-input:checked ~ .custom-control-label::before {
+  background-color: var(--pink-primary);
+  border-color: var(--pink-primary);
+}
+
+/* Custom Radio */
+.custom-radio .custom-control-input:checked ~ .custom-control-label::before {
+  background-color: var(--pink-primary);
+  border-color: var(--pink-primary);
+}
+
+/* Switch */
+.custom-switch .custom-control-input:checked ~ .custom-control-label::before {
+  background-color: var(--pink-primary);
+  border-color: var(--pink-primary);
+}
+
+/* Select */
+.custom-select:focus {
+  border-color: var(--pink-primary);
+  box-shadow: 0 0 0 0.2rem rgba(233, 30, 99, 0.25);
+}
+
+/* Breadcrumb Active */
+.breadcrumb-item + .breadcrumb-item::before {
+  color: var(--pink-secondary);
+}
+
+/* Badge Outline */
+.badge-outline-primary {
+  color: var(--pink-primary);
+  border: 1px solid var(--pink-primary);
+}
+
+/* Alert */
+.alert-info {
+  background-color: var(--pink-light);
+  border-color: var(--pink-secondary);
+  color: var(--pink-dark);
+}
+
+/* Tooltip */
+.tooltip-inner {
+  background-color: var(--pink-primary);
+}
+
+.tooltip.bs-tooltip-top .arrow::before {
+  border-top-color: var(--pink-primary);
+}
+
+.tooltip.bs-tooltip-bottom .arrow::before {
+  border-bottom-color: var(--pink-primary);
+}
+
+.tooltip.bs-tooltip-left .arrow::before {
+  border-left-color: var(--pink-primary);
+}
+
+.tooltip.bs-tooltip-right .arrow::before {
+  border-right-color: var(--pink-primary);
+}
+
+/* Popover */
+.popover-header {
+  background-color: var(--pink-light);
+  border-bottom: 1px solid var(--pink-secondary);
+  color: var(--pink-dark);
+}
+
+.popover-body {
+  color: #333;
+}
+
+/* File Input */
+.custom-file-input:focus ~ .custom-file-label {
+  border-color: var(--pink-primary);
+  box-shadow: 0 0 0 0.2rem rgba(233, 30, 99, 0.25);
+}
+
+.custom-file-input:focus ~ .custom-file-label::after {
+  border-color: var(--pink-primary);
+  background-color: var(--pink-primary);
+  color: white;
+}
+

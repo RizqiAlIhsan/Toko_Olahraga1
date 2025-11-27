@@ -35,18 +35,7 @@
               </div>
               <div class="form-group">
                 <label>Kategori</label>
-                @if(isset($jenisList) && $jenisList->count())
-                  <select name="kategori" class="form-control @error('kategori') is-invalid @enderror">
-                    <option value="">-- Pilih Kategori --</option>
-                    @foreach($jenisList as $namaJenis)
-                      <option value="{{ $namaJenis }}" {{ old('kategori') === $namaJenis ? 'selected' : '' }}>{{ $namaJenis }}</option>
-                    @endforeach
-                  </select>
-                  <small class="form-text text-muted">Daftar kategori berasal dari Kelola Jenis.</small>
-                @else
-                  <input type="text" name="kategori" value="{{ old('kategori') }}" class="form-control @error('kategori') is-invalid @enderror" placeholder="Kategori">
-                  <small class="form-text text-muted">Belum ada Jenis. Tambahkan di menu Kelola Jenis.</small>
-                @endif
+                <input type="text" name="kategori" value="{{ old('kategori') }}" class="form-control @error('kategori') is-invalid @enderror" placeholder="Kategori">
                 @error('kategori')<div class="invalid-feedback">{{ $message }}</div>@enderror
               </div>
               <div class="form-group">

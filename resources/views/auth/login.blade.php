@@ -10,7 +10,67 @@
   <!-- SweetAlert2 -->
   <link rel="stylesheet" href="{{ asset('assets/plugins/sweetalert2/sweetalert2.min.css') }}">
 </head>
-<body class="login-page" style="min-height: 512.8px;">
+<style>
+  body.login-page {
+    background: linear-gradient(135deg, #oho 0%,rgb(14, 14, 14) 100%);
+    min-height: 100vh;
+    font-family: 'Source Sans Pro', sans-serif;
+  }
+  .login-box {
+    margin: 5% auto;
+  }
+  .card.card-outline.card-primary {
+    background: #fff;
+    border: 1.5px solid #000;
+    box-shadow: 0 4px 24px rgba(0,0,0,0.12);
+    color: #000;
+  }
+  .card-header {
+    background: #f5f5f5;
+    border-bottom: 1.5px solid #000;
+    color: #000;
+  }
+  .card-header .h1 {
+    color: #000;
+    letter-spacing: 2px;
+  }
+  .login-box-msg {
+    color: #444;
+    font-weight: 500;
+  }
+  .form-control {
+    background: #fff;
+    border: 1px solid #000;
+    color: #000;
+  }
+  .form-control:focus {
+    border-color: #000;
+    box-shadow: 0 0 0 0.2rem rgba(0,0,0,0.10);
+  }
+  .btn-primary {
+    background: #000;
+    border-color: #000;
+    color: #fff;
+    font-weight: 600;
+    transition: background 0.2s;
+  }
+  .btn-primary:hover {
+    background: #444;
+    border-color: #222;
+    color: #fff;
+  }
+  .icheck-primary input[type="checkbox"]:checked + label::before {
+    background-color: #000;
+    border-color: #000;
+  }
+  .icheck-primary label {
+    color: #000;
+  }
+  .text-danger {
+    color: #e74c3c !important;
+  }
+</style>
+<body class="login-page">
 <div class="login-box">
   <div class="card card-outline card-primary">
     <div class="card-header text-center">
@@ -41,9 +101,7 @@
         <div class="row">
           <div class="col-8">
             <div class="icheck-primary">
-              <input type="checkbox" id="remember" name="remember" {{ old('remember') ? 'checked' : '' }}>
-              <label for="remember">
-                Ingat saya
+              
               </label>
             </div>
           </div>

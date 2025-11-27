@@ -19,6 +19,7 @@
   <link rel="stylesheet" href="{{ asset('assets/plugins/jqvmap/jqvmap.min.css') }}">
   <!-- Theme style -->
   <link rel="stylesheet" href="{{ asset('assets/css/adminlte.min.css') }}">
+  <link rel="stylesheet" href="{{ asset('assets/css/monochrome-navy.css') }}">
   <!-- overlayScrollbars -->
   <link rel="stylesheet" href="{{ asset('assets/plugins/overlayScrollbars/css/OverlayScrollbars.min.css') }}">
   <!-- Daterange picker -->
@@ -27,21 +28,22 @@
   <link rel="stylesheet" href="{{ asset('assets/plugins/summernote/summernote-bs4.min.css') }}">
   <!-- SweetAlert2 -->
   <link rel="stylesheet" href="{{ asset('assets/plugins/sweetalert2/sweetalert2.min.css') }}">
+
 </head>
 <body class="hold-transition sidebar-mini layout-fixed">
 <div class="wrapper">
 
   <!-- Preloader -->
-  <div class="preloader flex-column justify-content-center align-items-center">
+  <!-- <div class="preloader flex-column justify-content-center align-items-center">
     <img class="animation__shake" src="{{ asset('assets/img/AdminLTELogo.png') }}" alt="AdminLTELogo" height="60" width="60">
-  </div>
+  </div> -->
 
   <!-- Navbar -->
-  <nav class="main-header navbar navbar-expand navbar-white navbar-light">
+  <nav class="main-header navbar navbar-expand navbar-white navbar-light" style="background: var(--mono-charcoal); border-bottom: 2px solid var(--navy-accent); color: var(--mono-white);">
     <!-- Left navbar links -->
     <ul class="navbar-nav">
       <li class="nav-item">
-        <a class="nav-link" data-widget="pushmenu" href="#" role="button"><i class="fas fa-bars"></i></a>
+        <a class="nav-link" data-widget="pushmenu" href="#" role="button" style="color: #000000;"><i class="fas fa-bars"></i></a>
       </li>
     </ul>
 
@@ -52,11 +54,11 @@
   <!-- /.navbar -->
 
   <!-- Main Sidebar Container -->
-  <aside class="main-sidebar sidebar-dark-primary elevation-4">
+  <aside class="main-sidebar sidebar-dark-primary elevation-4" style="background: linear-gradient(180deg, var(--mono-black) 0%, var(--navy-base) 60%, var(--mono-black) 100%);">
     <!-- Brand Logo -->
-    <a href="{{ url('/') }}" class="brand-link">
-      <img src="{{ asset('assets/img/AdminLTELogo.png') }}" alt="AdminLTE Logo" class="brand-image img-circle elevation-3" style="opacity: .8">
-      <span class="brand-text font-weight-light">GymFits</span>
+    <a href="{{ url('/') }}" class="brand-link" style="background: var(--navy-base); color: var(--mono-white);">
+      <img src="{{ asset('') }}" alt="" class="brand-image img-circle elevation-3" style="opacity: .8">
+     <b> <span class="brand-text font-weight-light">GymFits</span> </b>
     </a>
 
     <!-- Sidebar -->
@@ -80,7 +82,7 @@
   @yield('content')
   <!-- /.content-wrapper -->
   <footer class="main-footer">
-    <strong>Copyright &copy; 2014-2021 <a href="https://adminlte.io">AdminLTE.io</a>.</strong>
+    <strong>Copyright &copy; 2014-2021 <a href="https://adminlte.io"></a>.</strong>
     All rights reserved.
     <div class="float-right d-none d-sm-inline-block">
       <b>Version</b> 3.2.0
@@ -141,6 +143,29 @@
       timerProgressBar: true
     });
   @endif
+  // SweetAlert2 untuk konfirmasi logout
+  document.addEventListener('DOMContentLoaded', function() {
+    var logoutBtn = document.getElementById('logout-btn');
+    if (logoutBtn) {
+      logoutBtn.addEventListener('click', function(e) {
+        e.preventDefault();
+        Swal.fire({
+          title: 'Konfirmasi Logout',
+          text: 'Apakah Anda yakin ingin logout?',
+          icon: 'warning',
+          showCancelButton: true,
+          confirmButtonColor: '#3085d6',
+          cancelButtonColor: '#d33',
+          confirmButtonText: 'Ya, Logout',
+          cancelButtonText: 'Batal'
+        }).then((result) => {
+          if (result.isConfirmed) {
+            logoutBtn.closest('form').submit();
+          }
+        });
+      });
+    }
+  });
 
   @if(session('error'))
     Swal.fire({
@@ -197,14 +222,14 @@
   function confirmDelete(event, message = 'Apakah Anda yakin ingin menghapus data ini?') {
     event.preventDefault();
     const form = event.target.closest('form');
-    
+
     Swal.fire({
       title: 'Konfirmasi Hapus',
       text: message,
       icon: 'warning',
       showCancelButton: true,
-      confirmButtonColor: '#d33',
-      cancelButtonColor: '#3085d6',
+      confirmButtonColor: '#e91e63',
+      cancelButtonColor: '#f06292',
       confirmButtonText: 'Ya, Hapus!',
       cancelButtonText: 'Batal'
     }).then((result) => {

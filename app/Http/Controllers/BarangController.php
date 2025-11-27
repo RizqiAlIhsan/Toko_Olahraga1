@@ -5,20 +5,30 @@ namespace App\Http\Controllers;
 use App\Models\Barang;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
-use App\Models\Jenis;
 
 class BarangController extends Controller
 {
-    public function index()
+    public function index(Request $request)
     {
-        $barangs = Barang::latest()->paginate(10);
-        return view('barang.index', compact('barangs'));
+        $query = Barang::query()->latest();
+
+        $search = $request->input('search');
+        if ($search) {
+            $query->where(function ($q) use ($search) {
+                $q->where('nama', 'like', "%{$search}%")
+                    ->orWhere('kategori', 'like', "%{$search}%")
+                    ->orWhere('deskripsi', 'like', "%{$search}%");
+            });
+        }
+
+        $barangs = $query->paginate(10)->withQueryString();
+
+        return view('barang.index', compact('barangs', 'search'));
     }
 
     public function create()
     {
-        $jenisList = Jenis::query()->orderBy('nama')->pluck('nama');
-        return view('barang.create', compact('jenisList'));
+        return view('barang.create');
     }
 
     public function store(Request $request)
@@ -48,8 +58,7 @@ class BarangController extends Controller
 
     public function edit(Barang $barang)
     {
-        $jenisList = Jenis::query()->orderBy('nama')->pluck('nama');
-        return view('barang.edit', compact('barang', 'jenisList'));
+        return view('barang.edit', compact('barang'));
     }
 
     public function update(Request $request, Barang $barang)
@@ -63,7 +72,13 @@ class BarangController extends Controller
             'gambar' => ['nullable', 'image', 'mimes:jpeg,png,jpg,gif,webp', 'max:2048'],
         ]);
 
-        if ($request->hasFile('gambar')) {
+        // Jika user centang hapus gambar, hapus file lama dan kosongkan kolom
+        if ($request->boolean('remove_gambar')) {
+            if ($barang->gambar) {
+                Storage::disk('public')->delete($barang->gambar);
+            }
+            $validated['gambar'] = null;
+        } elseif ($request->hasFile('gambar')) {
             if ($barang->gambar) {
                 Storage::disk('public')->delete($barang->gambar);
             }
@@ -83,5 +98,32 @@ class BarangController extends Controller
         $barang->delete();
 
         return redirect()->route('barangs.index')->with('success', 'Barang berhasil dihapus.');
+    }
+
+    /**
+     * Hapus banyak barang sekaligus berdasarkan pilihan pengguna.
+     */
+    public function bulkDestroy(Request $request)
+    {
+        $ids = $request->input('ids', []);
+
+        if (!is_array($ids) || empty($ids)) {
+            return redirect()
+                ->route('barangs.index')
+                ->with('error', 'Pilih minimal satu barang yang ingin dihapus.');
+        }
+
+        $barangs = Barang::whereIn('id', $ids)->get();
+
+        foreach ($barangs as $barang) {
+            if ($barang->gambar) {
+                Storage::disk('public')->delete($barang->gambar);
+            }
+            $barang->delete();
+        }
+
+        return redirect()
+            ->route('barangs.index')
+            ->with('success', count($barangs) . ' barang berhasil dihapus.');
     }
 }

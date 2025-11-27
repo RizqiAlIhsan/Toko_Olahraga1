@@ -9,6 +9,7 @@ use App\Models\Barang;
 use App\Models\Penjualan;
 use App\Models\DetailPenjualan;
 use App\Models\User;
+use App\Models\PromoCode;
 
 class PenjualanController extends Controller
 {
@@ -17,12 +18,39 @@ class PenjualanController extends Controller
      */
     public function index()
     {
-        $barangs = Barang::where('stok', '>', 0)->paginate(12);
+        $barangs = Barang::where('stok', '>', 0)
+            ->orderByDesc('updated_at')
+            ->paginate(12);
+
         $cart = session()->get('cart', []);
         $cartCount = count($cart);
         $cartTotal = array_sum(array_column($cart, 'subtotal'));
 
-        return view('penjualan.index', compact('barangs', 'cartCount', 'cartTotal'));
+        $categories = Barang::whereNotNull('kategori')
+            ->where('kategori', '<>', '')
+            ->select('kategori')
+            ->distinct()
+            ->orderBy('kategori')
+            ->pluck('kategori');
+
+        $stats = [
+            'totalProduk' => Barang::count(),
+            'stokRendah' => Barang::where('stok', '<=', 10)->count(),
+            'kategoriAktif' => $categories->count(),
+        ];
+
+        $priceMin = Barang::min('harga') ?? 0;
+        $priceMax = Barang::max('harga') ?? 0;
+
+        return view('penjualan.index', compact(
+            'barangs',
+            'cartCount',
+            'cartTotal',
+            'categories',
+            'stats',
+            'priceMin',
+            'priceMax'
+        ));
     }
 
     /**
@@ -137,13 +165,21 @@ class PenjualanController extends Controller
         // Hitung total sebelum diskon
         $totalSebelumDiskon = array_sum(array_column($cart, 'subtotal'));
 
-        // Ambil kode diskon (opsional)
-        $kodeDiskon = trim((string) $request->input('kode_diskon'));
+        // Ambil kode promo (opsional)
+        $kodeDiskon = strtoupper(trim((string) $request->input('kode_diskon')));
         $diskonNominal = 0;
 
-        // Terapkan diskon jika kode valid
-        if ($kodeDiskon === 'AuraBelanja11.11') {
-            $diskonNominal = (int) floor($totalSebelumDiskon * 0.30); // 30%
+        // Terapkan diskon berdasarkan data di tabel promo_codes
+        if ($kodeDiskon !== '') {
+            $promo = PromoCode::where('code', $kodeDiskon)->first();
+
+            if ($promo && $promo->isValidNow()) {
+                $diskonNominal = (int) floor($totalSebelumDiskon * ($promo->discount_percent / 100));
+            } elseif ($promo) {
+                return back()->with('error', 'Kode promo sudah tidak berlaku.');
+            } else {
+                return back()->with('error', 'Kode promo tidak ditemukan.');
+            }
         }
 
         $totalSetelahDiskon = max($totalSebelumDiskon - $diskonNominal, 0);
@@ -224,7 +260,6 @@ class PenjualanController extends Controller
      */
     public function clearCart()
     {
-        session()->forget('cart');
-        return back()->with('success', 'Keranjang berhasil dikosongkan');
+
     }
 }

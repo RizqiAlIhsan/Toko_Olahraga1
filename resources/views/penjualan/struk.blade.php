@@ -1,4 +1,4 @@
-@extends('layouts.master')
+ @extends('layouts.master')
 @section('content')
 <div class="content-wrapper">
     <div class="content-header">
@@ -33,14 +33,14 @@
                 <div class="col-md-8 offset-md-2">
                     <!-- Struk -->
                     <div class="card" id="struk">
-                        <div class="card-body" style="max-width: 400px; margin: 0 auto; background: white;">
+                        <div class="card-body" style="max-width: 400px; margin: 0 auto; background: rgb(65, 65, 65);">
                             <!-- Header Struk -->
                             <div class="text-center mb-3">
                                 <h3 class="mb-0"><strong>TOKO OLAHRAGA</strong></h3>
-                                <p class="mb-1" style="font-size: 12px;">Jl. Raya Olahraga No. 123</p>
+                                <p class="mb-1" style="font-size: 12px;">Jl. Taman Kopo Indah I </p>
                                 <p class="mb-1" style="font-size: 12px;">Telp: (021) 1234-5678</p>
-                                <p class="mb-2" style="font-size: 12px;">Email: info@tokoolahraga.com</p>
-                                <hr style="border-top: 1px dashed #000; margin: 10px 0;">
+                                <p class="mb-2" style="font-size: 12px;">Email: tokk@tokoolahraga.com</p>
+                                <hr style="border-top: 1px dashed #6e6e6e; margin: 10px 0;">
                             </div>
 
                             <!-- Info Transaksi -->

@@ -47,6 +47,7 @@ class ProfileController extends Controller
         ]);
 
         $user->fill($validated);
+
         $user->save();
 
         return back()->with('status', 'Profil berhasil diperbarui');

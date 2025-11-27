@@ -36,18 +36,7 @@
               </div>
               <div class="form-group">
                 <label>Kategori</label>
-                @if(isset($jenisList) && $jenisList->count())
-                  <select name="kategori" class="form-control @error('kategori') is-invalid @enderror">
-                    <option value="">-- Pilih Kategori --</option>
-                    @foreach($jenisList as $namaJenis)
-                      <option value="{{ $namaJenis }}" {{ old('kategori', $barang->kategori) === $namaJenis ? 'selected' : '' }}>{{ $namaJenis }}</option>
-                    @endforeach
-                  </select>
-                  <small class="form-text text-muted">Daftar kategori berasal dari Kelola Jenis.</small>
-                @else
-                  <input type="text" name="kategori" value="{{ old('kategori', $barang->kategori) }}" class="form-control @error('kategori') is-invalid @enderror" placeholder="Kategori">
-                  <small class="form-text text-muted">Belum ada Jenis. Tambahkan di menu Kelola Jenis.</small>
-                @endif
+                <input type="text" name="kategori" value="{{ old('kategori', $barang->kategori) }}" class="form-control @error('kategori') is-invalid @enderror" placeholder="Kategori">
                 @error('kategori')<div class="invalid-feedback">{{ $message }}</div>@enderror
               </div>
               <div class="form-group">
@@ -68,13 +57,16 @@
               <div class="form-group">
                 <label>Gambar</label>
                 <div class="mb-2">
-                  @if ($barang->gambar)
-                    <img src="{{ asset('storage/'.$barang->gambar) }}" alt="{{ $barang->nama }}" style="height:60px;width:60px;object-fit:cover;border-radius:4px;">
-                  @endif
+                  <img src="{{ $barang->image_url }}" alt="{{ $barang->nama }}" style="height:60px;width:60px;object-fit:cover;border-radius:4px;">
+                </div>
+                <div class="form-check mb-2">
+                  <input type="checkbox" name="remove_gambar" id="remove_gambar" value="1" class="form-check-input">
+                  <label class="form-check-label" for="remove_gambar">Hapus gambar saat ini</label>
                 </div>
                 <input type="file" name="gambar" id="gambarInput" class="form-control-file @error('gambar') is-invalid @enderror" accept="image/*">
+                <small class="form-text text-muted">Pilih file baru untuk mengganti gambar, atau centang "Hapus gambar" untuk mengosongkan.</small>
                 <div class="mt-2">
-                  <img id="previewGambar" src="{{ $barang->gambar ? asset('storage/'.$barang->gambar) : asset('assets/img/default-150x150.png') }}" alt="Preview" style="height:100px;width:100px;object-fit:cover;border-radius:4px;border:1px solid #ddd;">
+                  <img id="previewGambar" src="{{ $barang->image_url }}" alt="Preview" style="height:100px;width:100px;object-fit:cover;border-radius:4px;border:1px solid #ddd;">
                 </div>
                 @error('gambar')<div class="invalid-feedback d-block">{{ $message }}</div>@enderror
               </div>
@@ -92,17 +84,30 @@
     document.addEventListener('DOMContentLoaded', function() {
       var input = document.getElementById('gambarInput');
       var preview = document.getElementById('previewGambar');
+      var removeCheckbox = document.getElementById('remove_gambar');
       if (!input || !preview) return;
 
       input.addEventListener('change', function(e) {
         var file = e.target.files && e.target.files[0];
         if (!file) return;
+        if (removeCheckbox) {
+          removeCheckbox.checked = false;
+        }
         var objectUrl = URL.createObjectURL(file);
         preview.onload = function() {
           URL.revokeObjectURL(objectUrl);
         };
         preview.src = objectUrl;
       });
+
+      if (removeCheckbox) {
+        removeCheckbox.addEventListener('change', function () {
+          if (this.checked) {
+            input.value = '';
+            preview.src = '{{ $barang->image_url }}';
+          }
+        });
+      }
     });
   </script>
 @endsection

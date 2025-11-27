@@ -25,11 +25,7 @@
           <div class="card-body">
             <div class="row">
               <div class="col-md-4">
-                @if ($barang->gambar)
-                  <img src="{{ asset('storage/'.$barang->gambar) }}" alt="{{ $barang->nama }}" class="img-fluid rounded">
-                @else
-                  <div class="text-muted">Tidak ada gambar</div>
-                @endif
+                <img src="{{ $barang->image_url }}" alt="{{ $barang->nama }}" class="img-fluid rounded">
               </div>
               <div class="col-md-8">
                 <h3>{{ $barang->nama }}</h3>
